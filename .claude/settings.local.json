@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.in.gov)",
+      "WebFetch(domain:gisdata.in.gov)",
+      "WebFetch(domain:secure.in.gov)"
+    ]
+  }
+}

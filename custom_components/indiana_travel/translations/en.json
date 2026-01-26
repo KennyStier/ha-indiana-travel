@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Indiana Travel Advisory",
+        "description": "Select the Indiana counties you want to monitor for travel advisories.",
+        "data": {
+          "counties": "Counties"
+        }
+      }
+    },
+    "error": {
+      "no_counties_selected": "Please select at least one county."
+    },
+    "abort": {
+      "already_configured": "These counties are already configured."
+    }
+  }
+}

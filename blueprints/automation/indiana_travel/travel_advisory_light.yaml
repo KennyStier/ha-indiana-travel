@@ -1,0 +1,128 @@
+blueprint:
+  name: Indiana Travel Advisory Light
+  description: >
+    Change a light's color based on the Indiana Travel Advisory status for a county.
+
+    - Normal: Warm White (2700K)
+    - Advisory: Yellow
+    - Watch: Orange
+    - Warning: Red
+  domain: automation
+  input:
+    travel_sensor:
+      name: Travel Advisory Sensor
+      description: The Indiana Travel Advisory sensor to monitor
+      selector:
+        entity:
+          filter:
+            - integration: indiana_travel
+              domain: sensor
+    light_target:
+      name: Light
+      description: The light to change based on travel advisory status
+      selector:
+        target:
+          entity:
+            domain: light
+    only_when_on:
+      name: Only change color when light is on
+      description: If enabled, the light color will only change if the light is already on. If disabled, the light will turn on with the new color.
+      default: false
+      selector:
+        boolean:
+    brightness_pct:
+      name: Brightness
+      description: Brightness level for the light (1-100%)
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+    transition_time:
+      name: Transition Time
+      description: Time in seconds for the light to transition to the new color
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 10
+          unit_of_measurement: seconds
+
+variables:
+  only_when_on: !input only_when_on
+  light_target: !input light_target
+
+trigger:
+  - platform: state
+    entity_id: !input travel_sensor
+
+condition:
+  - condition: template
+    value_template: "{{ trigger.to_state.state != trigger.from_state.state }}"
+  - condition: template
+    value_template: >
+      {% if only_when_on %}
+        {% set target_entities = light_target.entity_id if light_target.entity_id is defined else [] %}
+        {% if target_entities is string %}
+          {% set target_entities = [target_entities] %}
+        {% endif %}
+        {{ target_entities | select('is_state', 'on') | list | count > 0 }}
+      {% else %}
+        true
+      {% endif %}
+
+action:
+  - choose:
+      - conditions:
+          - condition: state
+            entity_id: !input travel_sensor
+            state: "Normal"
+        sequence:
+          - service: light.turn_on
+            target: !input light_target
+            data:
+              kelvin: 2700
+              brightness_pct: !input brightness_pct
+              transition: !input transition_time
+      - conditions:
+          - condition: state
+            entity_id: !input travel_sensor
+            state: "Advisory"
+        sequence:
+          - service: light.turn_on
+            target: !input light_target
+            data:
+              hs_color:
+                - 60
+                - 100
+              brightness_pct: !input brightness_pct
+              transition: !input transition_time
+      - conditions:
+          - condition: state
+            entity_id: !input travel_sensor
+            state: "Watch"
+        sequence:
+          - service: light.turn_on
+            target: !input light_target
+            data:
+              hs_color:
+                - 30
+                - 100
+              brightness_pct: !input brightness_pct
+              transition: !input transition_time
+      - conditions:
+          - condition: state
+            entity_id: !input travel_sensor
+            state: "Warning"
+        sequence:
+          - service: light.turn_on
+            target: !input light_target
+            data:
+              hs_color:
+                - 0
+                - 100
+              brightness_pct: !input brightness_pct
+              transition: !input transition_time
+
+mode: single
