@@ -8,7 +8,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN
+from .const import DEFAULT_SCAN_INTERVAL, DOMAIN
 from .coordinator import IndianaTravelCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -18,7 +18,8 @@ PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Indiana Travel Advisory from a config entry."""
-    coordinator = IndianaTravelCoordinator(hass)
+    scan_interval = entry.data.get("scan_interval", DEFAULT_SCAN_INTERVAL)
+    coordinator = IndianaTravelCoordinator(hass, scan_interval=scan_interval)
 
     await coordinator.async_config_entry_first_refresh()
 

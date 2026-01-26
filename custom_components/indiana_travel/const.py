@@ -5,6 +5,8 @@ DOMAIN = "indiana_travel"
 DATA_URL = "https://www.in.gov/ai/dhs/dhs_travel_advisory.txt"
 
 DEFAULT_SCAN_INTERVAL = 15  # minutes
+MIN_SCAN_INTERVAL = 5  # minutes
+MAX_SCAN_INTERVAL = 60  # minutes
 
 # Travel status levels (ordered by severity)
 STATUS_NORMAL = "Normal"

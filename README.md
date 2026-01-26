@@ -1,6 +1,9 @@
 # Indiana Travel Advisory for Home Assistant
 
-<img src="icon.png" alt="Indiana Travel Advisory" width="80" align="right">
+[![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=KennyStier&repository=ha-indiana-travel&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=indiana_travel)
+
+<img src="https://raw.githubusercontent.com/KennyStier/ha-indiana-travel/master/icon.png" alt="Indiana Travel Advisory" width="80" align="right">
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 

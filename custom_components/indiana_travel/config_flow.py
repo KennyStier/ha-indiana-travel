@@ -8,12 +8,15 @@ import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.helpers.selector import (
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
 )
 
-from .const import DOMAIN, INDIANA_COUNTIES
+from .const import DEFAULT_SCAN_INTERVAL, DOMAIN, INDIANA_COUNTIES, MAX_SCAN_INTERVAL, MIN_SCAN_INTERVAL
 
 
 class IndianaTravelConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -29,6 +32,7 @@ class IndianaTravelConfigFlow(ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             counties = user_input.get("counties", [])
+            scan_interval = user_input.get("scan_interval", DEFAULT_SCAN_INTERVAL)
 
             if not counties:
                 errors["counties"] = "no_counties_selected"
@@ -40,7 +44,7 @@ class IndianaTravelConfigFlow(ConfigFlow, domain=DOMAIN):
 
                 return self.async_create_entry(
                     title=f"Indiana Travel ({len(counties)} counties)",
-                    data={"counties": counties},
+                    data={"counties": counties, "scan_interval": scan_interval},
                 )
 
         county_options = [
@@ -55,6 +59,15 @@ class IndianaTravelConfigFlow(ConfigFlow, domain=DOMAIN):
                         options=county_options,
                         multiple=True,
                         mode=SelectSelectorMode.DROPDOWN,
+                    )
+                ),
+                vol.Required("scan_interval", default=DEFAULT_SCAN_INTERVAL): NumberSelector(
+                    NumberSelectorConfig(
+                        min=MIN_SCAN_INTERVAL,
+                        max=MAX_SCAN_INTERVAL,
+                        step=1,
+                        mode=NumberSelectorMode.BOX,
+                        unit_of_measurement="minutes",
                     )
                 ),
             }

@@ -19,13 +19,13 @@ _LOGGER = logging.getLogger(__name__)
 class IndianaTravelCoordinator(DataUpdateCoordinator[dict[str, dict]]):
     """Coordinator to fetch Indiana travel advisory data."""
 
-    def __init__(self, hass: HomeAssistant) -> None:
+    def __init__(self, hass: HomeAssistant, scan_interval: int = DEFAULT_SCAN_INTERVAL) -> None:
         """Initialize the coordinator."""
         super().__init__(
             hass,
             _LOGGER,
             name=DOMAIN,
-            update_interval=timedelta(minutes=DEFAULT_SCAN_INTERVAL),
+            update_interval=timedelta(minutes=scan_interval),
         )
 
     async def _async_update_data(self) -> dict[str, dict]:

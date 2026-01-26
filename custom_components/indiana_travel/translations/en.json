@@ -5,7 +5,8 @@
         "title": "Indiana Travel Advisory",
         "description": "Select the Indiana counties you want to monitor for travel advisories.",
         "data": {
-          "counties": "Counties"
+          "counties": "Counties",
+          "scan_interval": "Update interval"
         }
       }
     },

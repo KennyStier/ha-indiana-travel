@@ -1,7 +1,7 @@
 {
   "domain": "indiana_travel",
   "name": "Indiana Travel Advisory",
-  "codeowners": [],
+  "codeowners": ["@KennyStier"],
   "config_flow": true,
   "documentation": "https://github.com/your-repo/hass-indiana-travel",
   "iot_class": "cloud_polling",
