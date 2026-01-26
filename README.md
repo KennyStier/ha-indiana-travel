@@ -1,6 +1,12 @@
 # Indiana Travel Advisory for Home Assistant
 
+<img src="icon.png" alt="Indiana Travel Advisory" width="80" align="right">
+
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+
 A Home Assistant custom integration that monitors travel advisories from the Indiana Department of Homeland Security.
+
+> **Note:** This is an unofficial integration and is not maintained by or affiliated with the Indiana Department of Homeland Security (IDHS). For official travel advisory information, visit the [IDHS Travel Advisory Map](https://www.in.gov/dhs/travel-advisory-map/minimal/).
 
 ## Features
 
@@ -117,6 +123,12 @@ entities:
 ## Data Source
 
 Data is provided by the [Indiana Department of Homeland Security](https://www.in.gov/dhs/travel-advisory-map/) and updated by each county's Emergency Management Agency.
+
+Official IDHS Travel Advisory Map: https://www.in.gov/dhs/travel-advisory-map/minimal/
+
+## Disclaimer
+
+This is an **unofficial** integration and is not maintained by, endorsed by, or affiliated with the Indiana Department of Homeland Security (IDHS) or the State of Indiana. Use at your own discretion.
 
 ## License
 
