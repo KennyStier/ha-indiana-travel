@@ -101,15 +101,21 @@ automation:
   - alias: "Travel Advisory Alert"
     trigger:
       - platform: state
-        entity_id: sensor.indiana_travel_advisory_marion_county
+        entity_id: sensor.indiana_travel_advisory_decatur_county
+        not_from:
+          - unknown
+          - unavailable
+        not_to:
+          - unknown
+          - unavailable
     condition:
       - condition: template
-        value_template: "{{ trigger.to_state.state != trigger.from_state.state }}"
+        value_template: "{{ trigger.from_state.state != trigger.to_state.state }}"
     action:
-      - service: notify.mobile_app
+      - service: notify.mobile_app_pixel_7_pro
         data:
           title: "Travel Advisory Update"
-          message: "Marion County is now under {{ trigger.to_state.state }}"
+          message: "Decatur County is now under {{ states('sensor.indiana_travel_advisory_decatur_county') }}"
 ```
 
 ### Dashboard card example
@@ -118,9 +124,9 @@ automation:
 type: entities
 title: Indiana Travel Advisory
 entities:
-  - entity: sensor.indiana_travel_advisory_marion_county
-  - entity: sensor.indiana_travel_advisory_hamilton_county
-  - entity: sensor.indiana_travel_advisory_hendricks_county
+  - entity: sensor.indiana_travel_advisory_decatur_county
+  - entity: sensor.indiana_travel_advisory_ripley_county
+  - entity: sensor.indiana_travel_advisory_bartholomew_county
 ```
 
 ## Data Source
