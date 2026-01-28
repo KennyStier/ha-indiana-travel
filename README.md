@@ -6,6 +6,7 @@
 <img src="https://raw.githubusercontent.com/KennyStier/ha-indiana-travel/master/icon.png" alt="Indiana Travel Advisory" width="80" align="right">
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![AI Coauthored](https://img.shields.io/badge/AI_Coauthored-↗_see_context-58a6ff?style=flat)](https://coauthored.dev/#v:1;o:~Y29hdXRob3JlZC5kZXY;created:2026-01-28;scope:project;intent:prod;traj:stable;ai:code,debug,doc,arch;tools:~Q2xhdWRlIENvZGU;review:ran;confident:arch,security,perf;limits:bugs;env:external;data:none;focus:code,security,edge,perf)
 
 A Home Assistant custom integration that monitors travel advisories from the Indiana Department of Homeland Security.
 
