@@ -38,7 +38,16 @@ STATUS_ICONS = {
     STATUS_WARNING: "mdi:car-off",
 }
 
-# All Indiana counties
+# Areas in the feed that are not counties (shown without the "County" suffix)
+NON_COUNTY_AREAS = {"Pokagon Band"}
+
+
+def area_label(area: str) -> str:
+    """Return the display name for a county or other reporting area."""
+    return area if area in NON_COUNTY_AREAS else f"{area} County"
+
+
+# All reporting areas in the feed: the 92 Indiana counties and the Pokagon Band
 INDIANA_COUNTIES = [
     "Adams",
     "Allen",
@@ -103,6 +112,7 @@ INDIANA_COUNTIES = [
     "Parke",
     "Perry",
     "Pike",
+    "Pokagon Band",
     "Porter",
     "Posey",
     "Pulaski",

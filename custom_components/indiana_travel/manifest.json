@@ -1,11 +1,14 @@
 {
   "domain": "indiana_travel",
   "name": "Indiana Travel Advisory",
+  "categories": ["weather_alerts.public_warnings"],
   "codeowners": ["@KennyStier"],
   "config_flow": true,
-  "documentation": "https://github.com/your-repo/hass-indiana-travel",
+  "connectivity": ["cloud"],
+  "documentation": "https://github.com/KennyStier/ha-indiana-travel",
+  "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/your-repo/hass-indiana-travel/issues",
+  "issue_tracker": "https://github.com/KennyStier/ha-indiana-travel/issues",
   "requirements": [],
-  "version": "0.2"
+  "version": "0.3.0"
 }

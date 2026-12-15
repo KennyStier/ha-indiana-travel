@@ -2,5 +2,5 @@
   "name": "Indiana Travel Advisory",
   "render_readme": true,
   "country": "US",
-  "iot_class": "cloud_polling"
+  "homeassistant": "2026.3.0"
 }

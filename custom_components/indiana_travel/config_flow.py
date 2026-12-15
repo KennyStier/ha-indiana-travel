@@ -16,7 +16,14 @@ from homeassistant.helpers.selector import (
     SelectSelectorMode,
 )
 
-from .const import DEFAULT_SCAN_INTERVAL, DOMAIN, INDIANA_COUNTIES, MAX_SCAN_INTERVAL, MIN_SCAN_INTERVAL
+from .const import (
+    DEFAULT_SCAN_INTERVAL,
+    DOMAIN,
+    INDIANA_COUNTIES,
+    MAX_SCAN_INTERVAL,
+    MIN_SCAN_INTERVAL,
+    area_label,
+)
 
 
 class IndianaTravelConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -48,7 +55,7 @@ class IndianaTravelConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
 
         county_options = [
-            {"value": county, "label": f"{county} County"}
+            {"value": county, "label": area_label(county)}
             for county in INDIANA_COUNTIES
         ]
 

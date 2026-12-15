@@ -3,36 +3,27 @@
 from __future__ import annotations
 
 from homeassistant.components.sensor import SensorEntity
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import (
-    DOMAIN,
-    STATUS_ICONS,
-    STATUS_NORMAL,
-    STATUS_SEVERITY,
-)
-from .coordinator import IndianaTravelCoordinator
+from .const import DOMAIN, STATUS_ICONS, STATUS_SEVERITY, area_label
+from .coordinator import IndianaTravelConfigEntry, IndianaTravelCoordinator, county_key
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    entry: IndianaTravelConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up Indiana Travel Advisory sensors from a config entry."""
-    coordinator: IndianaTravelCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     counties: list[str] = entry.data.get("counties", [])
 
-    entities = [
-        IndianaTravelSensor(coordinator, county, entry)
-        for county in counties
-    ]
-
-    async_add_entities(entities)
+    async_add_entities(
+        IndianaTravelSensor(coordinator, county, entry) for county in counties
+    )
 
 
 class IndianaTravelSensor(CoordinatorEntity[IndianaTravelCoordinator], SensorEntity):
@@ -44,13 +35,13 @@ class IndianaTravelSensor(CoordinatorEntity[IndianaTravelCoordinator], SensorEnt
         self,
         coordinator: IndianaTravelCoordinator,
         county: str,
-        entry: ConfigEntry,
+        entry: IndianaTravelConfigEntry,
     ) -> None:
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._county = county
         self._attr_unique_id = f"{entry.entry_id}_{county.lower().replace(' ', '_').replace('.', '')}"
-        self._attr_name = f"{county} County"
+        self._attr_name = area_label(county)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name="Indiana Travel Advisory",
@@ -59,16 +50,20 @@ class IndianaTravelSensor(CoordinatorEntity[IndianaTravelCoordinator], SensorEnt
         )
 
     @property
-    def native_value(self) -> str:
-        """Return the current travel advisory status."""
-        if self.coordinator.data is None:
-            return STATUS_NORMAL
+    def _county_data(self) -> dict | None:
+        """Return this county's entry from the feed, if it has one."""
+        return self.coordinator.data.get(county_key(self._county))
 
-        county_data = self.coordinator.data.get(self._county)
-        if county_data is None:
-            return STATUS_NORMAL
+    @property
+    def native_value(self) -> str | None:
+        """Return the current travel advisory status.
 
-        return county_data.get("status", STATUS_NORMAL)
+        Unknown if the feed has no entry for the county: reporting "Normal"
+        without data could hide a real advisory.
+        """
+        if (county_data := self._county_data) is None:
+            return None
+        return county_data["status"]
 
     @property
     def icon(self) -> str:
@@ -78,20 +73,12 @@ class IndianaTravelSensor(CoordinatorEntity[IndianaTravelCoordinator], SensorEnt
     @property
     def extra_state_attributes(self) -> dict[str, str | int | None]:
         """Return additional state attributes."""
-        if self.coordinator.data is None:
-            return {}
-
-        county_data = self.coordinator.data.get(self._county, {})
-        status = county_data.get("status", STATUS_NORMAL)
+        if (county_data := self._county_data) is None:
+            return {"county": self._county}
 
         return {
             "county": self._county,
-            "raw_status": county_data.get("raw_status"),
-            "posted_date": county_data.get("posted_date"),
-            "severity": STATUS_SEVERITY.get(status, 0),
+            "raw_status": county_data["raw_status"],
+            "posted_date": county_data["posted_date"],
+            "severity": STATUS_SEVERITY.get(county_data["status"], 0),
         }
-
-    @callback
-    def _handle_coordinator_update(self) -> None:
-        """Handle updated data from the coordinator."""
-        self.async_write_ha_state()
